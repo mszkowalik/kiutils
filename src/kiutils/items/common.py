@@ -273,9 +273,8 @@ class Stroke:
             elif item[0] == "color":
                 object.color = ColorRGBA.from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -381,9 +380,8 @@ class Font:
             elif item[0] == "color":
                 object.color = ColorRGBA.from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -565,9 +563,8 @@ class Effects:
             elif item[0] == "href":
                 object.href = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -711,9 +708,8 @@ class Group:
             elif item[0] == "members":
                 object.members.extend(item[1:])
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -893,9 +889,8 @@ class TitleBlock:
             elif item[0] == "comment":
                 object.comments.update({item[1]: item[2]})
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1019,9 +1014,8 @@ class Property:
             elif item[0] == "effects":
                 object.effects = Effects().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1113,9 +1107,8 @@ class RenderCachePolygon:
                 for point in item[1:]:
                     object.pts.append(Position.from_sexpr(point))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1190,9 +1183,8 @@ class RenderCache:
             elif item[0] == "polygon":
                 object.polygons.append(RenderCachePolygon.from_sexpr(item))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
         return object
 
     def to_sexpr(self, indent: int = 4, newline: bool = True) -> str:
@@ -1268,9 +1260,8 @@ class Fill:
             elif item[0] == "color":
                 object.color = ColorRGBA().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1358,9 +1349,8 @@ class Image:
             elif item[0] == "data":
                 object.data.extend(item[1:])
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1456,9 +1446,8 @@ class EmbeddedFile:
             elif item[0] == "checksum":
                 object.checksum = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 

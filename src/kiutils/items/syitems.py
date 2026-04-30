@@ -94,9 +94,8 @@ class SyArc:
             elif item[0] == "fill":
                 object.fill = Fill().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -201,9 +200,8 @@ class SyCircle:
             elif item[0] == "fill":
                 object.fill = Fill().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
         return object
 
     def to_sexpr(self, indent: int = 6, newline: bool = True) -> str:
@@ -281,9 +279,8 @@ class SyCurve:
                 for point in item[1:]:
                     object.points.append(Position().from_sexpr(point))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -365,9 +362,8 @@ class SyPolyLine:
                 for point in item[1:]:
                     object.points.append(Position().from_sexpr(point))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -462,9 +458,8 @@ class SyRect:
             elif item[0] == "fill":
                 object.fill = Fill().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -541,9 +536,8 @@ class SyText:
             elif item[0] == "effects":
                 object.effects = Effects().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -660,9 +654,8 @@ class SyTextBox:
             elif item[0] == "uuid":
                 object.uuid = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
         return object
 
     def to_sexpr(self, indent=2, newline=True) -> str:

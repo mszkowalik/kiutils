@@ -112,9 +112,8 @@ class Attributes:
             elif item in ["through_hole", "smd"]:
                 object.type = item
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -242,9 +241,8 @@ class Model:
             elif item[0] == "rotate":
                 object.rotate = Coordinate.from_sexpr(item[1])
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -633,9 +631,8 @@ class Pad:
             elif item[0] == "teardrops":
                 object.teardrops = Teardrops.from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -953,6 +950,12 @@ class Footprint:
     embedded_files: list[EmbeddedFile] = field(default_factory=list)
     """The ``embedded_files`` store data of embedded files"""
 
+    angle: Optional[float] = None
+    """KiCad 10+: standalone rotation angle on placed footprints."""
+
+    duplicate_pad_numbers_are_jumpers: Optional[str] = None
+    """KiCad 10+: marks pads with duplicate numbers as electrical jumpers."""
+
     @classmethod
     def from_sexpr(cls, exp: list) -> Footprint:
         """Convert the given S-Expresstion into a Footprint object
@@ -1070,10 +1073,15 @@ class Footprint:
                 object.embedded_files.extend(
                     [EmbeddedFile().from_sexpr(f) for f in item[1:]]
                 )
+            elif item[0] == "angle":
+                # KiCad 10+: standalone rotation angle on placed footprints
+                object.angle = float(item[1])
+            elif item[0] == "duplicate_pad_numbers_are_jumpers":
+                # KiCad 10+: marks pads with duplicate numbers as jumpers
+                object.duplicate_pad_numbers_are_jumpers = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 

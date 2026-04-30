@@ -231,9 +231,8 @@ class Schematic:
                     [EmbeddedFile.from_sexpr(f) for f in item[1:]]
                 )
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 

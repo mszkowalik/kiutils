@@ -176,7 +176,8 @@ class SymbolPin:
                 for ap in item[1:]:
                     object.alternatePins.append(SymbolAlternativePin().from_sexpr(ap))
             else:
-                raise ValueError(f"Unrecognized property key: {item[0]}, exp: {exp}")
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -391,6 +392,9 @@ class Symbol:
     embedded_files: list[EmbeddedFile] = field(default_factory=list)
     """The ``embedded_files`` section is a list of embedded files that symbol is referenced from."""
 
+    in_pos_files: Optional[bool] = None
+    """KiCad 10+: include symbol in pick-and-place position files."""
+
     @classmethod
     def from_sexpr(cls, exp: list) -> Symbol:
         """Convert the given S-Expression into a Symbol object
@@ -439,6 +443,8 @@ class Symbol:
                 object.inBom = parse_bool(item, "in_bom")
             elif item[0] == "on_board":
                 object.onBoard = parse_bool(item, "on_board")
+            elif item[0] == "in_pos_files":
+                object.in_pos_files = parse_bool(item, "in_pos_files")
             elif item[0] == "symbol":
                 object.units.append(Symbol().from_sexpr(item))
             elif item[0] == "property":
@@ -471,9 +477,8 @@ class Symbol:
                     [EmbeddedFile.from_sexpr(f) for f in item[1:]]
                 )
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -577,6 +582,8 @@ class Symbol:
             expr.append(
                 format_bool("on_board", self.onBoard, compact=False, yesno=True)
             )
+        if self.in_pos_files is not None:
+            expr.append(format_bool("in_pos_files", self.in_pos_files, compact=False, yesno=True))
 
         for item in self.properties:
             expr.append(item._to_sexpr_raw())
@@ -700,9 +707,8 @@ class SymbolLib:
             elif item[0] == "embedded_fonts":
                 object.embedded_fonts = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 

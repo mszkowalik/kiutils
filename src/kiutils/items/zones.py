@@ -94,9 +94,8 @@ class KeepoutSettings:
             elif item[0] == "footprints":
                 object.footprints = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -259,9 +258,8 @@ class FillSettings:
             elif item[0] == "hatch_min_hole_area":
                 object.hatchMinHoleArea = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -370,9 +368,8 @@ class ZonePolygon:
                         f"Expected all points to be either 'xy' or 'arc', got mixed types. Full expression: {item}"
                     )
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -464,9 +461,8 @@ class FilledPolygon:
                 for position in item[1:]:
                     object.coordinates.append(Position().from_sexpr(position))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -548,9 +544,8 @@ class FillSegments:
                 for position in item[1:]:
                     object.coordinates.append(Position().from_sexpr(position))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -743,9 +738,8 @@ class Zone:
             elif item[0] == "attr":
                 object.attr_teardrop_type = AttrTeardrop().from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -871,9 +865,8 @@ class PlacementSettings:
             elif item[0] == "sheetname":
                 object.sheet_name = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 

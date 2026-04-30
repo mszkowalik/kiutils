@@ -71,9 +71,8 @@ class GeneralSettings:
             elif item[0] == "legacy_teardrops":
                 object.legacy_teardrops = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -447,7 +446,8 @@ class Stackup:
             elif item[0] == "edge_connector":
                 object.edgeConnector = item[1]
             else:
-                raise ValueError("Unrecognized property key: {item[0]}")
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -787,9 +787,8 @@ class PlotSettings:
             elif item[0] == "plotfptext":
                 object.plot_fp_text = parse_bool(item, "plotfptext")
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1075,9 +1074,8 @@ class SetupData:
             elif item[0] == "filling":
                 object.filling.extend(item[1:])
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1220,9 +1218,8 @@ class Segment:
             elif item[0] == "uuid":
                 object.tstamp = item[1]  # Haha :)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1393,9 +1390,8 @@ class Via:
             elif item[0] == "filling":
                 object.filling.extend(item[1:])
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1557,9 +1553,8 @@ class Arc:
             elif item[0] == "uuid":
                 object.tstamp = item[1]  # Haha :)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1671,9 +1666,8 @@ class Target:
             elif item[0] == "uuid":
                 object.tstamp = item[1]  # Haha :)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -1896,9 +1890,8 @@ class Generated:
                 for member in item[1:]:
                     object.members.append(member)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -2047,9 +2040,8 @@ class Teardrops:
             elif item[0] == "filter_ratio":
                 object.filter_ratio = float(item[1])
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -2141,9 +2133,8 @@ class PadOptions:
             elif item[0] == "anchor":
                 object.anchor = item[1]
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -2287,9 +2278,8 @@ class PadStackLayer:
                 print("Padstack layer options are still unsupported")
                 continue
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
@@ -2390,9 +2380,8 @@ class PadStack:
             elif item[0] == "layer":
                 object.layers[item[1]] = PadStackLayer.from_sexpr(item)
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 

@@ -206,9 +206,8 @@ class Board:
             elif item[0] == "generated":
                 object.generated.append(Generated().from_sexpr(item))
             else:
-                raise ValueError(
-                    f"Unrecognized property key: {item[0]}. Full expression: {item}"
-                )
+                import warnings
+                warnings.warn(f"kiutils: unrecognized KiCad field {item[0]!r} — ignoring. Full expression: {item}", stacklevel=4)
 
         return object
 
